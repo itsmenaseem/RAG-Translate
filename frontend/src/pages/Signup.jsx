@@ -30,12 +30,11 @@ const Signup = () => {
         { withCredentials: true }
       );
       dispatch(setCredentials({ token: response.data.accessToken }));
-      toast.success("Signup succesfully")
+      toast.success("Signup successful");
       navigate("/dashboard");
     } catch (error) {
-      console.log(error);
-      const message = error?.response?.data.message || "Something went wrong"
-      toast.error(message)
+      const message = error?.response?.data.message || "Something went wrong";
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -51,7 +50,7 @@ const Signup = () => {
       navigate("/dashboard");
     } catch (error) {
       console.log(error);
-    } 
+    }
   }
 
   useEffect(() => {
@@ -59,56 +58,67 @@ const Signup = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-green-400 to-blue-500 px-4">
       <form
         onSubmit={handleSignup}
-        className="bg-white p-6 rounded-xl shadow-md w-full max-w-md"
+        className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md transition-transform transform hover:scale-105"
       >
-        <h2 className="text-2xl font-bold mb-4">Signup</h2>
+        <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">
+          Create Account
+        </h2>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          className="w-full p-2 border rounded-lg mb-3"
-          value={form.name}
-          onChange={handleChange}
-          disabled={loading}
-        />
+        <div className="mb-4">
+          <label className="block text-gray-600 mb-2">Name</label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition"
+            value={form.name}
+            onChange={handleChange}
+            disabled={loading}
+          />
+        </div>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          className="w-full p-2 border rounded-lg mb-3"
-          value={form.email}
-          onChange={handleChange}
-          disabled={loading}
-        />
+        <div className="mb-4">
+          <label className="block text-gray-600 mb-2">Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition"
+            value={form.email}
+            onChange={handleChange}
+            disabled={loading}
+          />
+        </div>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          className="w-full p-2 border rounded-lg mb-3"
-          value={form.password}
-          onChange={handleChange}
-          disabled={loading}
-        />
+        <div className="mb-6">
+          <label className="block text-gray-600 mb-2">Password</label>
+          <input
+            type="password"
+            name="password"
+            placeholder="Your Password"
+            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition"
+            value={form.password}
+            onChange={handleChange}
+            disabled={loading}
+          />
+        </div>
 
         <button
           type="submit"
-          disabled={loading}
-          className={`w-full p-2 rounded-lg text-white ${
+          className={`w-full p-3 rounded-xl text-white font-semibold transition ${
             loading
               ? "bg-gray-400 cursor-not-allowed"
-              : "bg-green-500 hover:bg-green-600"
+              : "bg-gradient-to-r from-green-500 to-blue-600 hover:from-blue-600 hover:to-green-500 shadow-lg"
           }`}
+          disabled={loading}
         >
           {loading ? (
             <div className="flex justify-center">
               <svg
-                className="animate-spin h-5 w-5 text-white"
+                className="animate-spin h-6 w-6 text-white"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -133,12 +143,14 @@ const Signup = () => {
           )}
         </button>
 
-        <p className="text-sm mt-3">
-          Already have an account?{" "}
-          <Link to="/" className="text-blue-500">
-            Login
-          </Link>
-        </p>
+        <div className="mt-6 text-center text-gray-600">
+          <p className="text-sm">
+            Already have an account?{" "}
+            <Link to="/" className="text-blue-500 font-medium hover:underline">
+              Login
+            </Link>
+          </p>
+        </div>
       </form>
     </div>
   );

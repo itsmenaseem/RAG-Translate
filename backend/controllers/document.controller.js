@@ -80,9 +80,30 @@ const query = asyncHandler(async(req,res,next)=>{
             model: "gemini-2.0-flash",
             contents: chats,
             config: {
-            systemInstruction: `You are a query rewriting expert. Based on the provided chat history, rephrase the "Follow Up user Question" into a complete, standalone question that can be understood without the chat history.
-            Only output the rewritten question and nothing else.
-            `,
+            systemInstruction: `
+                You are a query rewriting expert. You will receive two parts:
+                1. "Chat History": previous conversation messages.
+                2. "Follow Up User Question": the latest user question.
+
+                Your task:
+                - If the Follow Up User Question can be fully understood without the Chat History, return it unchanged.
+                - If it depends on the Chat History for context, rewrite it into a complete, standalone question that preserves the original meaning.
+                - Only use relevant parts of the Chat History when rewriting.
+
+                Output rules:
+                - Output only the rewritten question as plain text.
+                - Do not include quotes, labels, explanations, markdown, or any other extra text.
+
+                Example 1:
+                Chat History: User asked about setting up MongoDB in Node.js.
+                Follow Up User Question: "And how do I connect it to my API?"
+                Rewritten Question: "How can I connect MongoDB to my Node.js API?"
+
+                Example 2:
+                Chat History: User asked about weather in New York.
+                Follow Up User Question: "What’s the temperature in Delhi right now?"
+                Rewritten Question: "What’s the temperature in Delhi right now?"
+`,
             },
         });
         question = result.text

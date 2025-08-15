@@ -23,12 +23,11 @@ const Login = () => {
         { withCredentials: true }
       );
       dispatch(setCredentials({ token: response.data.accessToken }));
-      toast.success("LoggedIn successfully")
+      toast.success("Logged in successfully");
       navigate("/dashboard");
     } catch (error) {
-      console.log(error);
-      const message = error?.response?.data.message || "Something went wrong"
-      toast.error(message)
+      const message = error?.response?.data.message || "Something went wrong";
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -44,50 +43,60 @@ const Login = () => {
       navigate("/dashboard");
     } catch (error) {
       console.log(error);
-    } 
+    }
   }
 
   useEffect(() => {
     refreshToken();
-  });
+  }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-green-400 to-blue-500 px-4">
       <form
         onSubmit={handleLogin}
-        className="bg-white p-6 rounded-xl shadow-md w-full max-w-md"
+        className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md transition-transform transform hover:scale-105"
       >
-        <h2 className="text-2xl font-bold mb-4 text-center">Login</h2>
+        <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">
+          Welcome Back
+        </h2>
 
-        <input
-          type="email"
-          placeholder="Email"
-          className="w-full p-2 border rounded-lg mb-3"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          disabled={loading}
-        />
+        <div className="mb-4">
+          <label className="block text-gray-600 mb-2">Email</label>
+          <input
+            type="email"
+            placeholder="you@example.com"
+            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={loading}
+          />
+        </div>
 
-        <input
-          type="password"
-          placeholder="Password"
-          className="w-full p-2 border rounded-lg mb-3"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          disabled={loading}
-        />
+        <div className="mb-6">
+          <label className="block text-gray-600 mb-2">Password</label>
+          <input
+            type="password"
+            placeholder="Your password"
+            className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
+          />
+        </div>
 
         <button
           type="submit"
-          className={`w-full p-2 rounded-lg text-white ${
-            loading ? "bg-gray-400 cursor-not-allowed" : "bg-green-500 hover:bg-blue-600"
+          className={`w-full p-3 rounded-xl text-white font-semibold transition ${
+            loading
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-gradient-to-r from-green-500 to-blue-600 hover:from-blue-600 hover:to-green-500 shadow-lg"
           }`}
           disabled={loading}
         >
           {loading ? (
             <div className="flex justify-center">
               <svg
-                className="animate-spin h-5 w-5 text-white"
+                className="animate-spin h-6 w-6 text-white"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -112,12 +121,11 @@ const Login = () => {
           )}
         </button>
 
-        {/* Create Account Link */}
-        <div className="mt-4 text-center">
-          <p className="text-sm text-gray-600">
+        <div className="mt-6 text-center text-gray-600">
+          <p className="text-sm">
             Don't have an account?{" "}
-            <Link to="/signup" className="text-blue-500 hover:underline">
-              Create New Account
+            <Link to="/signup" className="text-blue-500 font-medium hover:underline">
+              Sign Up
             </Link>
           </p>
         </div>
