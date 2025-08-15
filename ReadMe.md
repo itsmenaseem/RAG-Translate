@@ -34,7 +34,7 @@ RAG-Translate is a Retrieval-Augmented Generation (RAG) system that allows users
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/RAG-Translate.git
+git clone https://github.com/itsmenaseem/RAG-Translate
 cd RAG-Translate
 
 2.Install dependencies:
